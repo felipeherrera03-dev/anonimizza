@@ -115,7 +115,9 @@ fn clicks_from_a_user() {
     let _env = crate::settings::TEST_ENV.lock().unwrap_or_else(|e| e.into_inner());
     let d = dir("anonimizza_gui");
     std::env::set_var("ANONIMIZZA_APPDATA", d.join("appdata"));
-    let testo = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("testdata/anonimizza/pdf_fattura.pdf");
+    // i file di prova si generano qui: in una copia pulita del codice non esistono
+    crate::testdata_gen::write_all(&d.join("sorgenti")).unwrap();
+    let testo = d.join("sorgenti/pdf_fattura.pdf");
     let (a, b) = (d.join("perché a.pdf"), d.join("b.pdf"));
     std::fs::copy(&testo, &a).unwrap();
     std::fs::copy(&testo, &b).unwrap();
