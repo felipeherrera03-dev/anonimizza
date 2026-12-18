@@ -24,7 +24,7 @@ Command line: `anonimizza file.pdf --nome "Mario Rossi" --importi` (add `--solo-
 
 ## Please read
 
-Automatic detection is not perfect. **Always open the copy and check it before you share it.** Names are only found if you type them in. Text inside unusual PDF structures may be missed; the program refuses to write the copy when its own check finds leftovers in what it handles.
+**Open the copy and check it before you share it.** Names are only found if you type them in.
 
 ## Build
 
@@ -37,7 +37,7 @@ cargo test
 
 To keep your user name out of the binary, build with `$env:RUSTFLAGS = "--remap-path-prefix=$env:USERPROFILE=~"`.
 
-Design notes and limits: [docs/STATO.md](docs/STATO.md). License: MIT.
+License: MIT.
 
 ---
 
@@ -49,6 +49,6 @@ Oscura i dati personali in PDF, Word e immagini. Funziona del tutto offline, non
 
 **Come si usa:** apri `anonimizza.exe`, trascina i file, togli la spunta a ciò che non va oscurato e premi «Crea copie anonimizzate».
 
-**Attenzione:** il riconoscimento automatico non è perfetto. **Apri sempre la copia e controllala prima di condividerla.** I nomi si trovano solo se li scrivi tu.
+**Apri la copia e controllala prima di condividerla.** I nomi si trovano solo se li scrivi tu.
 
 Se Windows mostra «PC protetto da Windows», è perché il programma non è ancora firmato: scegli **Ulteriori informazioni** e poi **Esegui comunque**, solo se l'hai scaricato da questo repository.
