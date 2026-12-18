@@ -1,0 +1,22 @@
+# Build e test su Windows. Il passo di firma con SignPath si aggiunge dopo
+# l'approvazione della domanda (vedi CODE_SIGNING_POLICY.md).
+name: build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+      - name: Test
+        run: cargo test --release
+      - name: Build
+        env:
+          RUSTFLAGS: --remap-path-prefix=${{ github.workspace }}=.
+        run: cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: anonimizza-unsigned
+          path: target/release/anonimizza.exe

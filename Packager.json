@@ -1,0 +1,11 @@
+{
+  "productName": "Anonimizza",
+  "version": "1.0.0",
+  "identifier": "io.github.felipeherrera.anonimizza",
+  "publisher": "Felipe Herrera",
+  "licenseFile": "LICENSE",
+  "binariesDir": "eseguibile",
+  "binaries": [{ "path": "anonimizza", "main": true }],
+  "outDir": "dist",
+  "formats": ["nsis"]
+}

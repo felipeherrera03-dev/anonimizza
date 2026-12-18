@@ -1,0 +1,9 @@
+target/
+**/target/
+*.exe
+*.pdb
+dist/
+eseguibile/
+testdata/
+.cargo/
+*.log
