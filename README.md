@@ -1,54 +1,36 @@
 # Anonimizza
 
-**English** · [Italiano](#italiano)
-
-Black out personal data in PDF, Word and image files. It runs fully offline, never sends anything over the network, and always writes a **new copy** next to the original (`name_anonimizzato.pdf`). The original is never touched.
+Copre i dati personali in un documento prima che tu lo mandi a qualcuno. Lavora sul tuo PC, senza internet, e crea una copia: l'originale resta com'è.
 
 ![Anonimizza](docs/screenshot.png)
 
-## What it finds
+## Scaricare
 
-Italian tax code (codice fiscale), VAT number (partita IVA), IBAN, email, phone numbers, addresses, number plates, amounts, and any names you type in. It checks the checksums of tax codes, VAT numbers and IBANs, so random digits are not flagged.
+[Scarica l'ultima versione](https://github.com/felipeherrera03-dev/anonimizza/releases/latest), per Windows 10 e 11. Windows può mostrare «PC protetto» perché il programma non è ancora firmato: premi **Ulteriori informazioni**, poi **Esegui comunque**.
 
-Works on PDF, DOCX, PNG and JPG. Scanned pages and images are read with the built-in Windows OCR.
+## Cosa copre
 
-If Windows shows "Windows protected your PC", it is because the program is not signed yet: choose **More info** and then **Run anyway**, only if you downloaded it from this repository.
+Codice fiscale, partita IVA, IBAN, email, telefoni, indirizzi, targhe, importi e i nomi che scrivi tu. Legge PDF, Word (DOCX), foto e scansioni (PNG, JPG).
 
-## How to use
+## Come si usa
 
-1. Run `anonimizza.exe` and drop your files on the window.
-2. Review the list of findings and untick anything you want to keep.
-3. Press **Crea copie anonimizzate**. "Annulla ultima operazione" deletes the copies, unless you edited them since.
+1. Apri il programma e trascina il file nella finestra.
+2. Se vuoi coprire dei nomi, scrivili nel riquadro, uno per riga. Il programma non li indovina.
+3. Controlla l'elenco di quello che ha trovato e togli la spunta a ciò che deve restare.
+4. Premi **Crea copie anonimizzate**.
+5. Apri la copia (finisce con `_anonimizzato`) e controllala prima di mandarla.
 
-Command line: `anonimizza file.pdf --nome "Mario Rossi" --importi` (add `--solo-elenco` to only list findings).
+**Annulla ultima operazione** cancella le copie appena create.
 
-## Please read
+## English
 
-**Open the copy and check it before you share it.** Names are only found if you type them in.
+Blacks out personal data (Italian tax code, VAT number, IBAN, email, phone, address, number plate, amounts, names you type) in PDF, DOCX and images. Offline, Windows 10/11. It writes a new copy and never changes the original. Open the copy and check it before sharing.
 
-## Build
-
-Windows 10/11 and Rust stable.
+## Per chi sviluppa
 
 ```powershell
 cargo build --release
 cargo test
 ```
 
-To keep your user name out of the binary, build with `$env:RUSTFLAGS = "--remap-path-prefix=$env:USERPROFILE=~"`.
-
-License: MIT.
-
----
-
-## Italiano
-
-Oscura i dati personali in PDF, Word e immagini. Funziona del tutto offline, non usa mai la rete e scrive sempre una **copia nuova** accanto all'originale (`nome_anonimizzato.pdf`): l'originale non viene mai toccato.
-
-**Cosa trova:** codice fiscale, partita IVA, IBAN, email, telefoni, indirizzi, targhe, importi e i nomi che scrivi tu. Controlla le cifre di controllo di codice fiscale, partita IVA e IBAN, quindi non segna numeri a caso. Le pagine scansionate e le immagini si leggono con l'OCR di Windows.
-
-**Come si usa:** apri `anonimizza.exe`, trascina i file, togli la spunta a ciò che non va oscurato e premi «Crea copie anonimizzate».
-
-**Apri la copia e controllala prima di condividerla.** I nomi si trovano solo se li scrivi tu.
-
-Se Windows mostra «PC protetto da Windows», è perché il programma non è ancora firmato: scegli **Ulteriori informazioni** e poi **Esegui comunque**, solo se l'hai scaricato da questo repository.
+Licenza [MIT](LICENSE).
