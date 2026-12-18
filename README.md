@@ -22,6 +22,8 @@ Codice fiscale, partita IVA, IBAN, email, telefoni, indirizzi, targhe, importi e
 
 **Annulla ultima operazione** cancella le copie appena create.
 
+Guida passo passo: [docs/TUTORIAL.md](docs/TUTORIAL.md).
+
 ## English
 
 Blacks out personal data (Italian tax code, VAT number, IBAN, email, phone, address, number plate, amounts, names you type) in PDF, DOCX and images. Offline, Windows 10/11. It writes a new copy and never changes the original. Open the copy and check it before sharing.
